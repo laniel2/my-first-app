@@ -1,5 +1,11 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Lab Answers
+
+1. We `await params` in Next.js 16 because dynamic route parameters are now provided as a Promise. Awaiting it gives the page the actual `slug` value before we use it.
+2. `loading.tsx` appears while a route segment is loading or streaming, so the visitor can see an immediate fallback. `error.tsx` appears when the segment throws an error that has not been handled another way.
+3. `error.tsx` starts with `"use client"` because it handles interactive behavior with React state and event handlers, and Next.js also needs it to run the `retry` button on the client.
+
 ## Getting Started
 
 First, run the development server:

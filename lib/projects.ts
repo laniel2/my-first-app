@@ -6,17 +6,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "finditapp",
+    slug: "find-it-app",
     name: "FindItApp",
     description: "A web app that helps people report and recover lost items.",
   },
   {
-    slug: "lostandfoundmaterdei",
+    slug: "lost-and-found-mater-dei",
     name: "LostAndFoundMaterdei",
     description: "A local lost-and-found platform for the Mater Dei community.",
   },
   {
-    slug: "tailoringmanagementsystem",
+    slug: "tailoring-management-system",
     name: "Tailoring Management System",
     description:
       "A management system for tracking tailoring orders, customers, and measurements.",
