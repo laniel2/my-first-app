@@ -1,22 +1,21 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Lab Answers
+1. We await params in Next.js 16 because route parameters are returned as a Promise.
 
-1.We await params in Next.js 16 because dynamic route parameters are provided as a Promise. Awaiting them lets the page get the actual slug value before using it.
+2. loading.tsx shows a fallback while loading, while error.tsx handles route errors.
 
-2.The loading page appears while a route segment is loading or streaming, giving users an immediate fallback. The error page appears when a segment throws an error that has not been handled elsewhere.
+3. error.tsx has use client because error boundaries use client-side React behavior.
 
-3.The error page has "use client" because error boundaries need to run on the client and use the retry button's client-side behavior.
 
-## Client and Server Component Answers
+Assignment 5
 
-1.The "use client" directive is in app/projects/[slug]/favorite-button.tsx because the button uses React state and an onClick event handler that need to run in the browser.
+1. use client is in app/projects/[slug]/favorite-button.tsx because the button uses state and click events.
 
-2.The project page in app/projects/[slug]/page.tsx does not need "use client" because it is a Server Component that awaits route params and loads project data. It can contain the favorite button as a separate interactive Client Component.
+2. The project page does not need use client because it is a Server Component that loads project data.
 
-3.When I removed "use client", the app showed an error saying that useState cannot be used in a Server Component and that the favorite button needs to be a Client Component.
+3. Removing use client caused an error saying useState cannot be used in a Server Component.
 
-4.If I refresh the page, the button goes back to "Add to favorites" because its isFavorite state is stored in React memory only. Refreshing remounts the component and resets that state to false.
+4. Refreshing resets the button to Add to favorites because React state is lost and resets to false.
 
 ## Getting Started
 
