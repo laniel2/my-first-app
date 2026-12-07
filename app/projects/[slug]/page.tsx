@@ -1,6 +1,8 @@
+import FavoriteButton from "./favorite-button";
 import { getProject, projects } from "@/lib/projects";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
 
 export const instant = false;
 
@@ -28,9 +30,11 @@ if(slug === "broken") {
     <main className="p-8">
       <h1 className="text-2xl font-bold">{project.name}</h1>
       <p className="mt-4 text-gray-700">{project.description}</p>
+      <FavoriteButton />
       <Link href="/projects" className="mt-4 inline-block underline">
         Back to Projects
       </Link>
+      
     </main>
   );
 }

@@ -2,9 +2,21 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Lab Answers
 
-1. We `await params` in Next.js 16 because dynamic route parameters are now provided as a Promise. Awaiting it gives the page the actual `slug` value before we use it.
-2. `loading.tsx` appears while a route segment is loading or streaming, so the visitor can see an immediate fallback. `error.tsx` appears when the segment throws an error that has not been handled another way.
-3. `error.tsx` starts with `"use client"` because it handles interactive behavior with React state and event handlers, and Next.js also needs it to run the `retry` button on the client.
+1.We await params in Next.js 16 because dynamic route parameters are provided as a Promise. Awaiting them lets the page get the actual slug value before using it.
+
+2.The loading page appears while a route segment is loading or streaming, giving users an immediate fallback. The error page appears when a segment throws an error that has not been handled elsewhere.
+
+3.The error page has "use client" because error boundaries need to run on the client and use the retry button's client-side behavior.
+
+## Client and Server Component Answers
+
+1.The "use client" directive is in app/projects/[slug]/favorite-button.tsx because the button uses React state and an onClick event handler that need to run in the browser.
+
+2.The project page in app/projects/[slug]/page.tsx does not need "use client" because it is a Server Component that awaits route params and loads project data. It can contain the favorite button as a separate interactive Client Component.
+
+3.When I removed "use client", the app showed an error saying that useState cannot be used in a Server Component and that the favorite button needs to be a Client Component.
+
+4.If I refresh the page, the button goes back to "Add to favorites" because its isFavorite state is stored in React memory only. Refreshing remounts the component and resets that state to false.
 
 ## Getting Started
 
