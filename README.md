@@ -1,21 +1,18 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-1. We await params in Next.js 16 because route parameters are returned as a Promise.
+## Lab Answers
 
-2. loading.tsx shows a fallback while loading, while error.tsx handles route errors.
+1. We `await params` in Next.js 16 because dynamic route parameters are now provided as a Promise. Awaiting it gives the page the actual `slug` value before we use it.
 
-3. error.tsx has use client because error boundaries use client-side React behavior.
+2. `loading.tsx` appears while a route segment is loading or streaming, so the visitor can see an immediate fallback. `error.tsx` appears when the segment throws an error that has not been handled another way.
+3. `error.tsx` starts with `"use client"` because it handles interactive behavior with React state and event handlers, and Next.js also needs it to run the `retry` button on the client.
 
+## Assignment 5
 
-Assignment 5
-
-1. use client is in app/projects/[slug]/favorite-button.tsx because the button uses state and click events.
-
-2. The project page does not need use client because it is a Server Component that loads project data.
-
-3. Removing use client caused an error saying useState cannot be used in a Server Component.
-
-4. Refreshing resets the button to Add to favorites because React state is lost and resets to false.
+1. `"use client"` is in `app/projects/[slug]/favorite-button.tsx` because the button uses state and click events.
+2. The project page does not need `"use client"` because it is a Server Component that loads project data.
+3. Removing `"use client"` caused an error saying `useState` cannot be used in a Server Component.
+4. Refreshing resets the button to "Add to favorites" because React state is lost and resets to `false`.
 
 ## Getting Started
 
