@@ -17,7 +17,9 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 ## Performance Task 2
 
 1. The project search, favorite button, and like button files are Client Components because they use state and respond to typing or clicks. The projects error file is also a Client Component so it can provide a retry button.
+
 2. The projects page stays a Server Component because it reads the project list and displays the page. The search behavior is handled by a separate Client Component.
+
 3. The server page imports the projects and passes them to the search component. The search box uses that list to show matching projects.
 
 ## Getting Started
